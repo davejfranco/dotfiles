@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "missionId": "6914f2b1-696d-4bbb-b36e-9cd72878692c",
+  "projectRoot": "/home/daveops/Code/Work/Quaderno/quaderno",
+  "recordPath": "/home/daveops/Code/Work/Quaderno/quaderno/.pi-subagents/missions/6914f2b1-696d-4bbb-b36e-9cd72878692c.json",
+  "title": "Read-only investigation. Review PR #3752 and current .github workflows to identify why the RSpec ...",
+  "status": "completed",
+  "updatedAt": "2026-08-12T15:26:06.161Z",
+  "lastRunId": "call_A6PiMDgs2HwL8pV70en7NSNM|fc_0e5a194df9442737016a7c906694408191acd5bb209283c7f7"
+}

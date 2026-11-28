@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "id": "e93feba6-2b53-4847-9683-b65ab2eca23a",
+  "title": "[prompt redacted]",
+  "objective": "[prompt redacted]",
+  "status": "completed",
+  "createdAt": "2026-08-15T15:21:04.708Z",
+  "updatedAt": "2026-08-15T15:25:59.676Z",
+  "runs": [
+    {
+      "runId": "call_2KpLf0mHvIHnZnfNGhyf8slK|fc_0f93052861af0586016a8083de2de087d0b8246bbc17e03e11",
+      "mode": "workflow",
+      "agent": "reviewer",
+      "status": "completed",
+      "startedAt": "2026-08-15T15:25:59.676Z",
+      "completedAt": "2026-08-15T15:25:59.676Z",
+      "usage": {
+        "tokens": 76658
+      }
+    }
+  ],
+  "workflowChildren": [
+    {
+      "workflowRunId": "call_2KpLf0mHvIHnZnfNGhyf8slK|fc_0f93052861af0586016a8083de2de087d0b8246bbc17e03e11",
+      "key": "main",
+      "status": "completed",
+      "startedAt": "2026-08-15T15:21:04.741Z",
+      "updatedAt": "2026-08-15T15:25:59.670Z",
+      "artifactPaths": [
+        "/home/daveops/.pi/agent/sessions/--home-daveops-Code-Personal-devenv--/subagent-artifacts/outputs/call_2KpLf0mHvIHnZnfNGhyf8slK|fc_0f93052861af0586016a8083de2de087d0b8246bbc17e03e11/main.md",
+        "/home/daveops/.pi/agent/sessions/--home-daveops-Code-Personal-devenv--/2026-08-15T13-33-48-903Z_01a005a0-f1e7-79ea-8ad4-09be86b4b4d8/84d05c0a/run-0/session.jsonl"
+      ],
+      "runId": "84d05c0a",
+      "agent": "reviewer",
+      "completedAt": "2026-08-15T15:25:59.670Z",
+      "sessionPath": "/home/daveops/.pi/agent/sessions/--home-daveops-Code-Personal-devenv--/2026-08-15T13-33-48-903Z_01a005a0-f1e7-79ea-8ad4-09be86b4b4d8/84d05c0a/run-0/session.jsonl",
+      "heartbeat": {
+        "updatedAt": "2026-08-15T15:25:59.670Z",
+        "status": "completed"
+      }
+    }
+  ],
+  "decisions": [],
+  "artifacts": [
+    {
+      "kind": "output",
+      "path": "/home/daveops/.pi/agent/sessions/--home-daveops-Code-Personal-devenv--/subagent-artifacts/84d05c0a_reviewer_0_output.md"
+    },
+    {
+      "kind": "output",
+      "path": "/home/daveops/.pi/agent/sessions/--home-daveops-Code-Personal-devenv--/subagent-artifacts/outputs/call_2KpLf0mHvIHnZnfNGhyf8slK|fc_0f93052861af0586016a8083de2de087d0b8246bbc17e03e11/main.md"
+    },
+    {
+      "kind": "other",
+      "path": "/home/daveops/.pi/agent/sessions/--home-daveops-Code-Personal-devenv--/subagent-artifacts/84d05c0a_reviewer_0_transcript.jsonl",
+      "description": "Child transcript"
+    }
+  ],
+  "receipts": [],
+  "cwd": "/home/daveops/Code/Personal/devenv",
+  "ownerSessionId": "/home/daveops/.pi/agent/sessions/--home-daveops-Code-Personal-devenv--/2026-08-15T13-33-48-903Z_01a005a0-f1e7-79ea-8ad4-09be86b4b4d8.jsonl",
+  "summary": "Run fan-out: 1/64 used, 63 remaining\nWorkflow completed.\n\nReturn:\n{\n  \"key\": \"main\",\n  \"ok\": true,\n  \"agent\": \"reviewer\",\n  \"runId\": \"84d05c0a\",\n  \"output\": \"## Review\\n\\nBlocking findings are present.\\n\\n- **Correct:** `stop` reads `instance_id` from an existing OpenTofu workspace rather than cached outputs and does not create a missing workspace (`internal/cli/stop.go:46-65`, `internal/provisioner/tofu.go:110-124`).\\n- **Correct:** EC2 lifecycle handling is sensible and idempotent: stopped succeeds, stopping waits, pending waits before stopping, and terminal states fail (`internal/cli/stop.go:93-120`). SDK waiters are bounded to ten minutes (`internal/provider/aws/ec2.go:15,63`).\\n- **Correct:** The stale SSH Host is removed only after EC2 stop succeeds, and the resulting error explicitly says when EC2 stopped but cleanup failed (`internal/cli/stop.go:78-84`).\\n- **Correct:** Restart handling covers running, pending, stopped, stopping, missing, and terminal EC2 states (`internal/cli/up.go:187-217`).\\n\\n- **Blocker (P0 — wrong AWS account/profile):** The OpenTofu AWS provider is hard-coded to `profile = \\\"personal\\\"` (`runtime/tofu/envs/aws/project/providers.tf:1-3`), while stop/restart use the profile selected in `devenv.yml` (`internal/cli/stop.go:69`, `internal/cli/up.go:98`, `internal/provider/aws/ec2.go:50-58`). For any configured profile other than `personal`, Tofu and the SDK can target different accounts; stop may fail or operate on an unintended matching instance ID. Remove the hard-coded provider profile and rely consistently on `AWS_PROFILE`, or render a nullable profile variable into the provider. Add a test using a non-`personal` profile. This also makes `MEMORY.md:86` inaccurate today.\\n\\n- **Blocker (P0 — workspace-selection race can stop the wrong project):** Workspace selection and output are separate processes (`internal/cli/stop.go:56-59`, `internal/cli/up.go:82-85`), while `SelectWorkspace` changes shared working-directory selection (`interna...",
+  "acceptance": {
+    "status": "not-required",
+    "evidenceStatus": "not-required",
+    "explicit": true,
+    "effectiveAcceptance": {
+      "level": "none",
+      "explicit": true,
+      "inferredReason": [
+        "read-only/reviewer-style agent"
+      ],
+      "criteria": [
+        {
+          "id": "criterion-1",
+          "must": "Return concrete findings with file paths and severity when applicable",
+          "evidence": [],
+          "severity": "required"
+        }
+      ],
+      "evidence": [],
+      "verify": [],
+      "stopRules": [],
+      "reason": "disabled by deprecated false shorthand"
+    },
+    "inferredReason": [
+      "read-only/reviewer-style agent"
+    ],
+    "criteria": [
+      {
+        "id": "criterion-1",
+        "must": "Return concrete findings with file paths and severity when applicable",
+        "evidence": [],
+        "severity": "required"
+      }
+    ],
+    "runtimeChecks": [],
+    "verifyRuns": []
+  }
+}

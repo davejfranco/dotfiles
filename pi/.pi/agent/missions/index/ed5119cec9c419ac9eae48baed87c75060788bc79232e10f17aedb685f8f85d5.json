@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "missionId": "d0ed4206-20da-4e41-8bef-f976f3bb03d4",
+  "projectRoot": "/home/daveops/Code/Work/Quaderno/aws-infra",
+  "recordPath": "/home/daveops/Code/Work/Quaderno/aws-infra/.pi-subagents/missions/d0ed4206-20da-4e41-8bef-f976f3bb03d4.json",
+  "title": "Perform a read-only code review of the uncommitted production platform bootstrap implementation i...",
+  "status": "completed",
+  "updatedAt": "2026-08-12T07:52:01.725Z",
+  "lastRunId": "call_EVy7JCWeL4Fl4XL8pZbewRgd|fc_009f3c09221ea92e016a7c25da817c8191bc204a35a757a84e"
+}

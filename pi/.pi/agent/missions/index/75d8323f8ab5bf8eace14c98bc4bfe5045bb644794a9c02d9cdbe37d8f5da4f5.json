@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "missionId": "3059ae34-d426-49e9-a2bf-5e21da49dab9",
+  "projectRoot": "/home/daveops/Code/Work/Quaderno/quaderno",
+  "recordPath": "/home/daveops/.pi/agent/missions/projects/fdef4dbc3d548bb9f41011f791257dd02940603a5765ac1c6a052ce832b38f2a/3059ae34-d426-49e9-a2bf-5e21da49dab9.json",
+  "title": "[prompt redacted]",
+  "status": "completed",
+  "updatedAt": "2026-09-03T14:11:09.282Z",
+  "lastRunId": "ed3ea06c-add1-4bc9-978a-ea77ef169012"
+}

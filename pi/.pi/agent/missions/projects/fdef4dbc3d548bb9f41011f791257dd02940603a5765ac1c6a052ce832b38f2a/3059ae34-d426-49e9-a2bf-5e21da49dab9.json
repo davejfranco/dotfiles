@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "3059ae34-d426-49e9-a2bf-5e21da49dab9",
+  "title": "[prompt redacted]",
+  "objective": "[prompt redacted]",
+  "status": "completed",
+  "createdAt": "2026-09-03T14:08:27.295Z",
+  "updatedAt": "2026-09-03T14:11:09.282Z",
+  "runs": [
+    {
+      "runId": "ed3ea06c-add1-4bc9-978a-ea77ef169012",
+      "mode": "single",
+      "asyncDir": "/tmp/pi-subagents-uid-1000/async-subagent-runs/ed3ea06c-add1-4bc9-978a-ea77ef169012",
+      "status": "complete",
+      "startedAt": "2026-09-03T14:08:27.311Z",
+      "completedAt": "2026-09-03T14:11:09.282Z",
+      "usage": {
+        "tokens": 58692
+      }
+    }
+  ],
+  "workflowChildren": [],
+  "decisions": [],
+  "artifacts": [
+    {
+      "kind": "status",
+      "path": "/tmp/pi-subagents-uid-1000/async-subagent-runs/ed3ea06c-add1-4bc9-978a-ea77ef169012/status.json"
+    },
+    {
+      "kind": "other",
+      "path": "/tmp/pi-subagents-uid-1000/async-subagent-runs/ed3ea06c-add1-4bc9-978a-ea77ef169012/events.jsonl",
+      "description": "Lifecycle events"
+    },
+    {
+      "kind": "output",
+      "path": "/home/daveops/.pi/agent/sessions/--home-daveops-Code-Work-Quaderno-quaderno--/subagent-artifacts/ed3ea06c-add1-4bc9-978a-ea77ef169012_reviewer_output.md"
+    }
+  ],
+  "receipts": [],
+  "cwd": "/home/daveops/Code/Work/Quaderno/quaderno",
+  "ownerSessionId": "/home/daveops/.pi/agent/sessions/--home-daveops-Code-Work-Quaderno-quaderno--/2026-09-03T14-06-17-348Z_01a06797-8104-71fc-8630-8667d65e36ee.jsonl",
+  "summary": "reviewer:\n## Review\n- Correct: `lib/misc/pdf_a.rb:27` resolves the PDF/A definition through `Rails.root`, which matches the container app root (`/app`) configured in `infra/docker/Dockerfile.base:12-18`. `infra/docker/Dockerfile:20` copies `vendor/pdfa/` into that image, and Ghostscript is installed at `infra/docker/Dockerfile.base:25`.\n- Finding: **P1** `vendor/pdfa/PDFA_def.ps:12` still hard-codes the ICC profile location as `/quaderno/current/vendor/pdfa/AdobeRGB1998.icc`. Mode 3 loads this definition through the new Rails-root path at `lib/misc/pdf_a.rb:27-28`, but Ghostscript subsequently opens the obsolete Capistrano path. Kubernetes images use `/app`, so PDF/A generation still fails. Smallest fix: make the ICC profile lookup relative to, or explicitly derived from, the same Rails-root resource directory.\n- Finding: **P1** `lib/misc/pdf_a.rb:20,28-34` ignores `system(\"gs ...\")` failure and returns the output tempfile contents regardless. The stale ICC path will therefore produce an empty or invalid PDF response rather than a controlled error. This reaches user downloads directly through `app/controllers/documents_controller.rb:33` and `app/controllers/billing/documents_controller.rb:37`. Check the Ghostscript exit status and raise/log a generation error before reading the output.\n- Finding: **P2** No automated PDF/A coverage protects this deployment path. `lib/misc/pdf_a.rb:27` selects `PDFA_def_local.ps` in development and test, but `vendor/pdfa/` contains only `PDFA_def.ps` and `AdobeRGB1998.icc`. Scoped spec inspection found no `PdfA`, `to_pdf`, PDFKit, or Ghostscript tests. Add a mode-3 test that runs Ghostscript from a non-Capistrano Rails root and validates the resulting PDF/A bytes.\n\n- Residual risk: `lib/misc/pdf_a.rb:6,9` depends on a writable system temp directory. Batch PDF export also writes under the application root at `app/models/concerns/pdf_exportable.rb:10-11`. The image prepares these directories (`infra/docker/Dockerfile:25-30`), but a Kube"
+}

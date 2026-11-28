@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "missionId": "03287cea-9c6d-41e4-becd-981aa23007e2",
+  "projectRoot": "/home/daveops/Code/Work/Quaderno/aws-infra",
+  "recordPath": "/home/daveops/.pi/agent/missions/projects/fab3d7ad261d2cd64f5fdf8434dadf3596427c0bbbf86a794f08a4291eefb964/03287cea-9c6d-41e4-becd-981aa23007e2.json",
+  "title": "[prompt redacted]",
+  "status": "completed",
+  "updatedAt": "2026-08-18T15:59:47.220Z",
+  "lastRunId": "call_ktNWixDvETp1D4M3WCSmO0JY|fc_0202d6f3ec8ad92f016a848109e42c87d08bdc500f93050ecf"
+}

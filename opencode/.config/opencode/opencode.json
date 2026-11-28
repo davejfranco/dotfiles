@@ -1,5 +1,15 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "theme": "system",
-  "autoupdate": false
+  "autoupdate": false,
+  "mcp": {
+    "davinci-resolve": {
+      "type": "local",
+      "command": ["/opt/resolve/bin/ResolveMCP"],
+      "enabled": true
+    }
+  },
+  "plugins": [
+    "@dietrichgebert/ponytail"
+  ]
 }

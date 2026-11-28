@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "missionId": "2aafa370-0f48-4ca2-99ba-4054f622c52a",
+  "projectRoot": "/home/daveops/Code/Work/Onomondo/terraform-aws-ec2-instance",
+  "recordPath": "/home/daveops/Code/Work/Onomondo/terraform-aws-ec2-instance/.pi-subagents/missions/2aafa370-0f48-4ca2-99ba-4054f622c52a.json",
+  "title": "Review the current uncommitted diff in /home/daveops/Code/Work/Onomondo/terraform-aws-ec2-instanc...",
+  "status": "failed",
+  "updatedAt": "2026-08-10T11:19:53.911Z",
+  "lastRunId": "9e71acbd"
+}

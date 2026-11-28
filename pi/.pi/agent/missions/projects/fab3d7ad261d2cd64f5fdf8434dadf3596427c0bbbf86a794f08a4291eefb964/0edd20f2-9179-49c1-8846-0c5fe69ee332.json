@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "0edd20f2-9179-49c1-8846-0c5fe69ee332",
+  "title": "[prompt redacted]",
+  "objective": "[prompt redacted]",
+  "status": "failed",
+  "createdAt": "2026-08-27T15:29:33.853Z",
+  "updatedAt": "2026-08-27T15:31:33.904Z",
+  "runs": [
+    {
+      "runId": "8b193e96-a0d9-4a06-801d-eb435b28fb6f",
+      "mode": "single",
+      "asyncDir": "/tmp/pi-subagents-uid-1000/async-subagent-runs/8b193e96-a0d9-4a06-801d-eb435b28fb6f",
+      "status": "failed",
+      "startedAt": "2026-08-27T15:29:33.866Z",
+      "completedAt": "2026-08-27T15:31:33.904Z",
+      "usage": {
+        "tokens": 19633
+      }
+    }
+  ],
+  "workflowChildren": [],
+  "decisions": [],
+  "artifacts": [
+    {
+      "kind": "status",
+      "path": "/tmp/pi-subagents-uid-1000/async-subagent-runs/8b193e96-a0d9-4a06-801d-eb435b28fb6f/status.json"
+    },
+    {
+      "kind": "other",
+      "path": "/tmp/pi-subagents-uid-1000/async-subagent-runs/8b193e96-a0d9-4a06-801d-eb435b28fb6f/events.jsonl",
+      "description": "Lifecycle events"
+    },
+    {
+      "kind": "output",
+      "path": "/home/daveops/.pi/agent/sessions/--home-daveops-Code-Work-Quaderno-aws-infra--/subagent-artifacts/8b193e96-a0d9-4a06-801d-eb435b28fb6f_reviewer_output.md"
+    }
+  ],
+  "receipts": [],
+  "cwd": "/home/daveops/Code/Work/Quaderno/aws-infra",
+  "ownerSessionId": "/home/daveops/.pi/agent/sessions/--home-daveops-Code-Work-Quaderno-aws-infra--/2026-08-26T16-11-58-873Z_01a03ed7-b419-7639-ac08-5d18669069da.jsonl",
+  "summary": "Subagent timed out after 120000ms."
+}

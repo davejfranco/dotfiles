@@ -22,7 +22,7 @@ cd ~/.dotfiles
 Stow the packages you want to deploy. For example:
 
 ```bash
-stow zsh nvim tmux starship opencode agents pi
+stow zsh nvim tmux starship opencode agents pi claude
 ```
 
 Desktop packages can be deployed separately when needed:

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "missionId": "4d904dd0-9b02-449c-aa52-99eb9a74b541",
+  "projectRoot": "/home/daveops/Code/Personal/devenv",
+  "recordPath": "/home/daveops/.pi/agent/missions/projects/fca7516f7ad68d60afc59d1025b9994ec4a796596f0b0459a4a8061269f2d5d6/4d904dd0-9b02-449c-aa52-99eb9a74b541.json",
+  "title": "[prompt redacted]",
+  "status": "completed",
+  "updatedAt": "2026-08-15T15:36:34.858Z",
+  "lastRunId": "call_2vVKhXL7O1sLn6dE5P5725CD|fc_0f93052861af0586016a8086b5705087d08f57fb6e1ecb23b8"
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "missionId": "0efcd8b8-45da-4b75-95f4-5aa3f65e49e2",
+  "projectRoot": "/home/daveops/Code/Work/Onomondo/terraform-aws-ec2-instance",
+  "recordPath": "/home/daveops/Code/Work/Onomondo/terraform-aws-ec2-instance/.pi-subagents/missions/0efcd8b8-45da-4b75-95f4-5aa3f65e49e2.json",
+  "title": "Using authoritative current sources, determine the exact schema and lifecycle behavior of aws_ins...",
+  "status": "completed",
+  "updatedAt": "2026-08-10T11:12:48.842Z",
+  "lastRunId": "a04f816a"
+}
