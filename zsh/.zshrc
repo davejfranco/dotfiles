@@ -112,3 +112,11 @@ alias k='/usr/local/bin/kubectl'
 if (( $+commands[starship] )) && [[ -z "${STARSHIP_SHELL:-}" ]]; then
   eval "$(starship init zsh)"
 fi
+
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<
+# ono-claude
+alias ono-claude='CLAUDE_CONFIG_DIR=~/.ono-claude claude'
