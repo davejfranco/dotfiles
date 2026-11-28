@@ -1,3 +1,4 @@
+require("config.remote_clipboard").setup()
 -- Leader
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
